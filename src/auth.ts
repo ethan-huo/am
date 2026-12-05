@@ -1,6 +1,10 @@
 import { domainError } from '@celados/argc'
 import { $ } from 'bun'
 
+import { embedRefreshScript } from './refresh-token.embed.ts' with { type: 'macro' }
+
+const REFRESH_SCRIPT = embedRefreshScript()
+
 const SERVICE = 'am-apple-music'
 const ACCOUNT = 'am'
 
@@ -51,13 +55,9 @@ function isExpired(tokens: Tokens): boolean {
  * profile. This is the only browser-dependent step in the whole CLI.
  */
 export async function refresh(): Promise<Tokens> {
-	const script = new URL('../scripts/refresh-token.js', import.meta.url)
-		.pathname
-	const source = await Bun.file(script).text()
-
 	let stdout: string
 	try {
-		stdout = await $`aside repl ${source}`.quiet().text()
+		stdout = await $`aside repl ${REFRESH_SCRIPT}`.quiet().text()
 	} catch (e) {
 		throw domainError(
 			'aside_failed',
