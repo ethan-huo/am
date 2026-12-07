@@ -1,0 +1,11 @@
+{
+	"tools": [
+		{
+			"name": "am",
+			"method": "gh-release",
+			"repo": "ethan-huo/am",
+			"verify": "am --version",
+			"note": "Apple Music CLI (recommendations, playlists, playback)."
+		}
+	]
+}
